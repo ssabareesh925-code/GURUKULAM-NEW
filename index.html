@@ -1,172 +1,392 @@
+
 <!DOCTYPE html>
 <html lang="ta">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10271e">
-  <meta name="description" content="தமிழ் இலக்கியம், சங்க மரபு, திருக்குறள், வரலாறு மற்றும் பண்பாட்டை அறியும் கற்றல் உலகம்.">
-  <title>குருகுலம் | தமிழின் பேருலகம்</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>குருகுலம் | GURUKULAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500;600;700;800&family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1510;--panel:#17251c;--gold:#d8b76e;--cream:#f1e8d4;--muted:#b7b9a8;--line:#d8b76e38}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:'Noto Serif Tamil',serif;line-height:1.8}
+button{cursor:pointer;font-family:inherit}
+header{position:sticky;top:0;z-index:10;background:#0b1510ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+nav{max-width:1200px;margin:auto;padding:15px 4%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;color:var(--gold);font-weight:bold}
+nav button{background:transparent;color:var(--cream);border:0;padding:9px;font-size:12px}
+nav button:hover{color:var(--gold)}
+.hero{min-height:590px;display:flex;align-items:center;padding:70px 8%;background:linear-gradient(90deg,#09120ef5,#09120e88),url('https://images.unsplash.com/photo-1606293926075-69a00dbbddb9?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{max-width:750px}
+.hero small,.kicker{font:700 11px Manrope;letter-spacing:3px;color:var(--gold)}
+.hero h1{font-size:clamp(45px,8vw,85px);line-height:1.3;margin:15px 0;color:#f4e8c8}
+.hero p{font-size:17px;color:#e0dccd}
+.btn{padding:12px 20px;border:1px solid var(--gold);border-radius:30px;background:var(--gold);color:#142017;font-weight:bold;margin:7px}
+.btn.alt{background:transparent;color:var(--gold)}
+main{max-width:1200px;margin:auto;padding:45px 4%}
+section.page{display:none;animation:fade .4s}
+section.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+h2{font-size:35px;color:var(--gold);margin-bottom:8px}
+h3{color:var(--gold)}
+p{color:#d0d0c3}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(145deg,#1c3023,#132018);border:1px solid var(--line);border-radius:18px;padding:23px;margin-bottom:18px}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:12px}
+.unitno{font:700 30px Cinzel;color:var(--gold)}
+.tag{font:11px Manrope;color:var(--gold);letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0}
+.stat{text-align:center;background:#17251c;padding:20px;border:1px solid var(--line);border-radius:15px}
+.stat b{display:block;font:700 28px Cinzel;color:var(--gold)}
+.lesson-layout{display:grid;grid-template-columns:250px 1fr;gap:18px}
+.unit-nav button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--cream);padding:14px;font-size:13px}
+.unit-nav button:hover{color:var(--gold)}
+.lesson-content{min-height:400px}
+.lesson-content h3{margin-top:25px}
+.lesson-content p{line-height:2}
+.search{width:100%;padding:14px;background:#101d15;color:white;border:1px solid var(--line);border-radius:10px;margin:15px 0}
+.option{display:block;width:100%;padding:13px;text-align:left;background:#203126;color:white;border:1px solid var(--line);border-radius:10px;margin:9px 0}
+.option:hover{border-color:var(--gold)}
+.option.correct{background:#285333}
+.option.wrong{background:#5a3027}
+.feedback{background:#263426;padding:15px;margin:12px 0;border-radius:10px}
+.progress{height:8px;background:#29372c;border-radius:20px;margin:15px 0}
+.progress span{display:block;height:100%;background:var(--gold);width:0;transition:.3s}
+select{padding:12px;background:#101d15;color:white;border:1px solid var(--line);border-radius:10px;width:100%;margin:10px 0}
+.paper{background:#f3ecd9;color:#29271e;padding:30px;border-radius:12px;margin:20px 0}
+.paper h3,.paper h2,.paper p{color:#29271e}
+.paper p{margin:20px 0}
+footer{border-top:1px solid var(--line);padding:35px 5%;text-align:center;background:#09120d}
+footer p{font-size:12px;color:var(--muted)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.lesson-layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding:65px 6%;min-height:520px}nav{justify-content:center}.hero h1{font-size:48px}}
+@media print{header,footer,.no-print{display:none!important}body{background:white}.paper{margin:0}}
+</style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
 
-  <header class="topbar">
-    <a class="brand" href="index.html">
-      <span class="brand-symbol">ௐ</span>
-      <span>
-        <strong>குருகுலம்</strong>
-        <small>தமிழின் பேருலகம்</small>
-      </span>
-    </a>
+<header>
+<nav>
+<div class="logo">குருகுலம்</div>
+<div>
+<button onclick="page('home')">முகப்பு</button>
+<button onclick="page('learn')">கற்றல்</button>
+<button onclick="page('library')">களஞ்சியம்</button>
+<button onclick="page('quiz')">வினாடி வினா</button>
+<button onclick="page('exam')">தேர்வு</button>
+<button onclick="page('study')">படிப்பு</button>
+<button onclick="page('gallery')">காட்சியகம்</button>
+<button onclick="page('about')">எங்களைப் பற்றி</button>
+</div>
+</nav>
+</header>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="மெனுவைத் திற">☰</button>
+<section id="home" class="page active">
+<div class="hero">
+<div class="hero-content">
+<small>NEHRU INSTITUTE OF TECHNOLOGY · U23HS102</small>
+<h1>தமிழர் மரபு</h1>
+<p>காலத்தை வென்ற தமிழ் மொழி, இலக்கியம், கலை, பண்பாடு மற்றும் வரலாற்றின் அறிவுப் பயணம்.</p>
+<button class="btn" onclick="page('learn')">கற்றலைத் தொடங்கு ↗</button>
+<button class="btn alt" onclick="page('exam')">தேர்வு மையம்</button>
+</div>
+</div>
+<main>
+<div class="stats">
+<div class="stat"><b>05</b>பாட அலகுகள்</div>
+<div class="stat"><b>03</b>தேர்வு வகைகள்</div>
+<div class="stat"><b>12+</b>வினாடி வினாக்கள்</div>
+<div class="stat"><b>∞</b>அறிவுப் பயணம்</div>
+</div>
+<h2>அறிவின் ஐந்து அரங்குகள்</h2>
+<div class="grid" id="homeUnits"></div>
+<div class="card">
+<h2>கற்றலைத் தாண்டிய அனுபவம்</h2>
+<p>பாடங்கள், வரலாற்று அறிவு, சுயமதிப்பீடு, தேர்வுப் பயிற்சி, காட்சியகம் மற்றும் கற்றல் முன்னேற்றம் ஆகிய அனைத்தையும் ஒரே தளத்தில் பெறுங்கள்.</p>
+</div>
+</main>
+</section>
 
-    <nav class="navigation" id="navigation">
-      <a href="#home">முகப்பு</a>
-      <a href="#chambers">கற்றல் உலகம்</a>
-      <a href="#heritage">தமிழ் மரபு</a>
-      <a href="#wisdom">இன்றைய சிந்தனை</a>
-      <a href="#about">எங்களைப் பற்றி</a>
-    </nav>
-  </header>
+<main>
+<section id="learn" class="page">
+<div class="kicker">LEARNING CHAMBERS</div>
+<h2>கற்றல் மையம்</h2>
+<p>அலகைத் தேர்ந்தெடுத்து விரிவான பாடங்களைக் கற்றுக்கொள்ளுங்கள்.</p>
+<div class="lesson-layout">
+<div class="card unit-nav" id="unitNav"></div>
+<div class="card lesson-content" id="lesson"></div>
+</div>
+</section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-image"></div>
-      <div class="hero-content">
-        <span class="eyebrow">செம்மொழியின் செழுமையை நோக்கிய பயணம்</span>
-        <h1>காலம் கடந்தும்<br><em>வாழும் தமிழ்</em></h1>
-        <p class="hero-description">
-          இலக்கியத்தின் ஆழத்தையும், வரலாற்றின் பெருமையையும்,
-          பண்பாட்டின் வேர்களையும் அறிந்திடும் ஓர் அறிவுப் பயணம்.
-        </p>
-        <div class="hero-actions">
-          <a href="#chambers" class="button button-gold">அறிவுப் பயணத்தைத் தொடங்கு</a>
-          <a href="#heritage" class="button button-outline">தமிழ் மரபைக் காண்க</a>
-        </div>
-        <div class="hero-note">தமிழ் · அறிவு · மரபு · பண்பாடு</div>
-      </div>
-      <div class="hero-seal">தமிழ்<br><span>வாழ்க</span></div>
-      <div class="scroll-indicator">கீழே தொடர்க <span>↓</span></div>
-    </section>
+<section id="library" class="page">
+<div class="kicker">KNOWLEDGE ARCHIVE</div>
+<h2>அறிவுக் களஞ்சியம்</h2>
+<p>தமிழர் வரலாறு, மொழி, கலை மற்றும் பண்பாட்டைப் பற்றிய கூடுதல் வாசிப்புகள்.</p>
+<input class="search" id="search" placeholder="தேடுக..." oninput="renderLibrary()">
+<div class="grid" id="libraryGrid"></div>
+</section>
 
-    <section class="intro section" id="heritage">
-      <div class="section-heading">
-        <span class="eyebrow">என்றும் அழியாத அடையாளம்</span>
-        <h2>ஒரு மொழி மட்டுமல்ல,<br><em>ஒரு நாகரிகத்தின் குரல்.</em></h2>
-      </div>
-      <p class="intro-copy">
-        உலகின் தொன்மையான செம்மொழிகளில் ஒன்றான தமிழ், இலக்கியம்,
-        இலக்கணம், கலை, அறிவியல், வாழ்வியல் மற்றும் பண்பாட்டுச்
-        சிந்தனைகளால் செழித்த மரபைக் கொண்டது. அந்தப் பெருமையை
-        இன்றைய தலைமுறையுடன் இணைப்பதே குருகுலத்தின் நோக்கம்.
-      </p>
-      <div class="heritage-line">
-        <span>தொன்மை</span><i></i><span>இலக்கியம்</span><i></i>
-        <span>அறிவு</span><i></i><span>எதிர்காலம்</span>
-      </div>
-    </section>
+<section id="quiz" class="page">
+<div class="kicker">KNOWLEDGE ARENA</div>
+<h2>வினாடி வினா மையம்</h2>
+<div class="card">
+<div id="quizCounter">QUESTION 1</div>
+<div class="progress"><span id="quizProgress"></span></div>
+<h3 id="question"></h3>
+<div id="options"></div>
+<div id="feedback"></div>
+<button class="btn" id="next" onclick="nextQuestion()" style="display:none">அடுத்த வினா →</button>
+<button class="btn alt" onclick="restartQuiz()">மீண்டும் தொடங்கு</button>
+</div>
+</section>
 
-    <section class="chambers section" id="chambers">
-      <div class="section-heading centered">
-        <span class="eyebrow">அறிவின் ஆறு வாயில்கள்</span>
-        <h2>கற்றல் <em>அரங்குகள்</em></h2>
-        <p>தமிழின் பல்வேறு பரிமாணங்களைத் தனித்தனியாக ஆராயுங்கள்.</p>
-      </div>
+<section id="exam" class="page">
+<div class="kicker">EXAMINATION HALL</div>
+<h2>தேர்வு மையம்</h2>
+<p>மதிப்பெண் அடிப்படையில் பயிற்சி வினாத்தாள்களை உருவாக்குங்கள்.</p>
+<div class="grid">
+<div class="card"><h3>ஒரு மதிப்பெண்</h3><p>அடிப்படை மற்றும் நேரடி வினாக்கள்.</p><button class="btn" onclick="paper(1)">வினாத்தாள்</button></div>
+<div class="card"><h3>இரண்டு மதிப்பெண்</h3><p>குறுகிய விளக்க வினாக்கள்.</p><button class="btn" onclick="paper(2)">வினாத்தாள்</button></div>
+<div class="card"><h3>பதினான்கு மதிப்பெண்</h3><p>விரிவான கட்டுரை வினாக்கள்.</p><button class="btn" onclick="paper(14)">வினாத்தாள்</button></div>
+</div>
+<div class="card">
+<h3>தேர்வு அமைப்புகள்</h3>
+<select id="examUnit">
+<option value="all">அனைத்து அலகுகளும்</option>
+<option value="0">அலகு 1</option><option value="1">அலகு 2</option>
+<option value="2">அலகு 3</option><option value="3">அலகு 4</option>
+<option value="4">அலகு 5</option>
+</select>
+<select id="examCount"><option>5</option><option selected>10</option><option>15</option></select>
+</div>
+<div id="paperOutput"></div>
+</section>
 
-      <div class="chamber-grid">
-        <a class="chamber-card" href="pages/ilakkiyam.html">
-          <span class="card-number">01</span>
-          <span class="card-icon">✧</span>
-          <h3>தமிழ் இலக்கியம்</h3>
-          <p>தமிழ் இலக்கியத்தின் வளர்ச்சி, வகைகள், படைப்புகள் மற்றும் படைப்பாளர்கள்.</p>
-          <span class="card-link">அறிந்து கொள் ↗</span>
-        </a>
+<section id="study" class="page">
+<div class="kicker">STUDY COMPANION</div>
+<h2>படிப்பு மற்றும் முன்னேற்ற மையம்</h2>
+<div class="grid">
+<div class="card"><h3>மீள்பார்வை</h3><p>ஒவ்வொரு அலகின் முக்கியக் கருத்துகள் மற்றும் சொற்களைத் தொகுத்துப் படியுங்கள்.</p></div>
+<div class="card"><h3>14 மதிப்பெண் விடை அமைப்பு</h3><p>அறிமுகம் → விளக்கம் → துணைத்தலைப்புகள் → எடுத்துக்காட்டுகள் → முடிவுரை.</p></div>
+<div class="card"><h3>தேர்வு உத்தி</h3><p>வினாவின் முக்கியச் சொற்களை அடையாளம் கண்டு தெளிவான துணைத்தலைப்புகளுடன் விடையளியுங்கள்.</p></div>
+</div>
+<div class="card">
+<h3>உங்கள் முன்னேற்றம்</h3>
+<p id="progressText">0 / 5 அலகுகள் நிறைவு.</p>
+<div class="progress"><span id="studyProgress"></span></div>
+<button class="btn alt" onclick="resetProgress()">மீட்டமை</button>
+</div>
+</section>
 
-        <a class="chamber-card" href="pages/sangam.html">
-          <span class="card-number">02</span>
-          <span class="card-icon">❖</span>
-          <h3>சங்க காலம்</h3>
-          <p>எட்டுத்தொகை, பத்துப்பாட்டு, ஐந்திணை மற்றும் சங்க வாழ்வியல்.</p>
-          <span class="card-link">அறிந்து கொள் ↗</span>
-        </a>
+<section id="gallery" class="page">
+<div class="kicker">CULTURAL GALLERY</div>
+<h2>தமிழர் மரபுக் காட்சியகம்</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1606293926075-69a00dbbddb9?auto=format&fit=crop&w=800&q=80" alt="Temple architecture"><h3>கோயில் கட்டிடக்கலை</h3><p>கட்டிட வடிவமைப்பு, சிற்பங்கள் மற்றும் பண்பாட்டு வரலாறு.</p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=800&q=80" alt="Art"><h3>சிற்பக்கலை</h3><p>கல், உலோகம் மற்றும் பிற ஊடகங்களில் உருவான கலை மரபுகள்.</p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" alt="Manuscript"><h3>ஓலைச்சுவடிகள்</h3><p>அறிவையும் இலக்கியத்தையும் பாதுகாத்த மரபுகள்.</p></div>
+</div>
+<p style="font-size:11px;color:#aaa">காட்சிப் படங்கள் இணையத்திலிருந்து ஏற்றப்படுகின்றன. கல்விசார் பயன்பாட்டிற்கு படங்களின் அடையாளம் மற்றும் உரிமங்களைச் சரிபார்க்கவும்.</p>
+</section>
 
-        <a class="chamber-card" href="pages/thirukkural.html">
-          <span class="card-number">03</span>
-          <span class="card-icon">௳</span>
-          <h3>திருக்குறள்</h3>
-          <p>அறம், பொருள், இன்பம் எனும் முப்பாலின் வாழ்வியல் வழிகாட்டுதல்.</p>
-          <span class="card-link">அறிந்து கொள் ↗</span>
-        </a>
+<section id="about" class="page">
+<div class="kicker">ABOUT THE ACADEMY</div>
+<h2>குருகுலம் பற்றி</h2>
+<div class="card">
+<h3>திட்ட நோக்கம்</h3>
+<p>U23HS102 – தமிழர் மரபு பாடத்தை மாணவர்கள் எளிதில் கற்கவும், மீள்பார்வை செய்யவும், தேர்வுக்குத் தயாராகவும் உதவும் டிஜிட்டல் கற்றல் தளம்.</p>
+<p>இது மாணவர் உருவாக்கிய கல்வி உதவித் திட்டம்; அதிகாரப்பூர்வ கல்லூரி இணையதளம் அல்ல.</p>
+</div>
+<h2>நிறுவன அங்கீகாரம்</h2>
+<div class="grid">
+<div class="card"><h3>Principal</h3><p class="en">Dr. M. Sivaraja</p></div>
+<div class="card"><h3>Head of the Department</h3><p class="en">Dr. K. Parimala Gandhi</p></div>
+<div class="card"><h3>Faculty Guide</h3><p class="en">Dr. Prabhakaran</p></div>
+</div>
+<h2>திட்டக் குழு</h2>
+<div class="grid">
+<div class="card"><h3>Sabarish P</h3><p>Project Developer</p><p>B.Tech Information Technology</p></div>
+<div class="card"><h3>CYBER DEMONS</h3><p>Project Team Identity</p><p>Nehru Institute of Technology</p></div>
+<div class="card"><h3>Academic Reference</h3><p>Heritage of Tamils</p><p>S. Priyadharshini · VK Publications · 2024</p></div>
+</div>
+<div class="card">
+<h3>கல்விசார் குறிப்பு</h3>
+<p>வழங்கப்பட்டுள்ள உள்ளடக்கம் கற்றல் உதவிக்கானது. அதிகாரப்பூர்வ NIT பாடத்திட்டத்தின் முழு துணைத்தலைப்புகள் மற்றும் வகுப்புக் குறிப்புகளுடன் ஒப்பிட்டுச் சரிபார்க்க வேண்டும்.</p>
+</div>
+</section>
+</main>
 
-        <a class="chamber-card" href="pages/ilakkanam.html">
-          <span class="card-number">04</span>
-          <span class="card-icon">அ</span>
-          <h3>தமிழ் இலக்கணம்</h3>
-          <p>எழுத்து, சொல், பொருள், யாப்பு, அணி ஆகிய இலக்கணக் கூறுகள்.</p>
-          <span class="card-link">அறிந்து கொள் ↗</span>
-        </a>
+<footer>
+<div class="logo">குருகுலம்</div>
+<p>GURUKULAM · DIGITAL TAMIL LEARNING ACADEMY</p>
+<p>U23HS102 · NEHRU INSTITUTE OF TECHNOLOGY</p>
+<p>DESIGNED & DEVELOPED BY SABARISH P · CYBER DEMONS</p>
+<p>© 2026 GURUKULAM. EDUCATIONAL PROJECT.</p>
+</footer>
 
-        <a class="chamber-card" href="pages/varalaru.html">
-          <span class="card-number">05</span>
-          <span class="card-icon">⌘</span>
-          <h3>தமிழ் வரலாறு</h3>
-          <p>தமிழரின் வரலாறு, கல்வெட்டுகள், அரசுகள் மற்றும் வரலாற்றுச் சான்றுகள்.</p>
-          <span class="card-link">அறிந்து கொள் ↗</span>
-        </a>
+<script>
+const units=[
+{title:"மொழி மற்றும் இலக்கியம்",desc:"தமிழ்மொழியின் சிறப்பு, இலக்கிய மரபுகள் மற்றும் வளர்ச்சி.",topics:[
+["தமிழ்மொழியின் சிறப்பு","தமிழ் திராவிட மொழிக்குடும்பத்தைச் சேர்ந்த செம்மொழியாகும். தொன்மையான இலக்கிய மரபு, தனித்துவமான இலக்கண அமைப்பு, சொல்வளம் மற்றும் தொடர்ச்சியான பயன்பாடு ஆகியவை அதன் சிறப்புகளாகும். மொழி என்பது தகவல் பரிமாற்றக் கருவி மட்டுமல்ல; ஒரு சமூகத்தின் பண்பாட்டு நினைவகமாகவும் அடையாளமாகவும் விளங்குகிறது."],
+["சங்க இலக்கியம்","எட்டுத்தொகை மற்றும் பத்துப்பாட்டு சங்க இலக்கியத்தின் முக்கியத் தொகுப்புகளாகும். அகம் மற்றும் புறம் என்ற இரு பரந்த பொருள் நிலைகள் வழியாக காதல், வீரம், புகழ், கொடை மற்றும் சமூக வாழ்வு வெளிப்படுகின்றன."],
+["அற இலக்கியம்","அற இலக்கியங்கள் மனித ஒழுக்கம், அன்பு, நீதி மற்றும் சமூகப் பொறுப்பை வலியுறுத்துகின்றன. திருக்குறள் அறம், பொருள், இன்பம் ஆகியவற்றை எடுத்துரைக்கும் முக்கியமான நூலாகும்."],
+["காப்பிய இலக்கியம்","சிலப்பதிகாரம் மற்றும் மணிமேகலை போன்ற காப்பியங்கள் கதை, கலை, சமூகம் மற்றும் அறநெறியை ஒருங்கிணைக்கின்றன."],
+["இலக்கிய ஆய்வு","ஒரு படைப்பைப் படிக்கும்போது ஆசிரியர், காலப்பின்னணி, வகை, கருப்பொருள், மொழிநடை மற்றும் சமூகச் சூழலை ஆராய வேண்டும்."]
+]},
+{title:"பாறை ஓவியங்கள், ஓவியக்கலை மற்றும் சிற்பக்கலை",desc:"தொன்மையான காட்சிப்பதிவுகள், ஓவியங்கள், சிற்பங்கள் மற்றும் கட்டிடக்கலை.",topics:[
+["பாறை ஓவியங்கள்","பாறை ஓவியங்கள் தொன்மையான மனிதக் குழுக்களின் வாழ்க்கை, வேட்டை, விலங்குகள், சடங்குகள் மற்றும் சுற்றுச்சூழல் தொடர்புகளைப் புரிந்துகொள்ள உதவும் காட்சிப் பதிவுகளாகும்."],
+["ஓவியக்கலை","சுவர் ஓவியங்கள், இயற்கை நிறப்பொருட்கள், கோயில் ஓவியங்கள் மற்றும் அலங்கார வடிவங்கள் கலை மரபின் வெளிப்பாடுகளாகும்."],
+["சிற்பக்கலை","கல், மரம், சுதை மற்றும் உலோகம் போன்ற ஊடகங்களில் சிற்பங்கள் உருவாக்கப்பட்டன. உருவ அமைப்பு, அளவியல், ஆபரணம் மற்றும் குறியீடுகள் சிற்ப ஆய்வின் கூறுகளாகும்."],
+["உலோகச் சிற்பங்கள்","உலோகச் சிற்ப மரபில் தொழில்நுட்பத் திறன், வடிவமைப்பு மற்றும் சமூகப் பயன்பாடு முக்கியம்."],
+["கோயில் கட்டிடக்கலை","கோயில்கள் வழிபாட்டுத் தலங்களாக மட்டுமின்றி சிற்பம், ஓவியம், இசை, கல்வெட்டு மற்றும் சமூகச் செயல்பாடுகளின் மையங்களாகவும் விளங்கின."]
+]},
+{title:"நாட்டுப்புறக் கலைகள் மற்றும் வீரக்கலைகள்",desc:"மக்களின் வாழ்வியல் கலைகள், நிகழ்த்துக் கலைகள் மற்றும் வீர மரபுகள்.",topics:[
+["நாட்டுப்புறக் கலைகள்","நாட்டுப்புறக் கலைகள் மக்களின் அன்றாட வாழ்க்கை, தொழில், நம்பிக்கை, விழா மற்றும் சமூக உறவுகளோடு இணைந்தவை."],
+["நிகழ்த்துக் கலைகள்","தெருக்கூத்து, கரகாட்டம், காவடியாட்டம், ஒயிலாட்டம் போன்ற கலைகள் இசை, உடல் இயக்கம், ஆடை மற்றும் கதைசொல்லலை ஒருங்கிணைக்கின்றன."],
+["வாய்மொழி மரபுகள்","தாலாட்டு, தொழிற்பாடல்கள், ஒப்பாரி, கதைகள் மற்றும் பழமொழிகள் மக்களின் அனுபவ அறிவையும் சமூக நினைவையும் பாதுகாக்கின்றன."],
+["வீரக்கலை மரபுகள்","சிலம்பம் உள்ளிட்ட பாரம்பரிய உடற்கலைகள் உடல் ஒருங்கிணைப்பு, ஒழுக்கம் மற்றும் பயிற்சி மரபுடன் தொடர்புடையவை."],
+["பாதுகாப்பு","கலைஞர்களின் வாய்மொழி வரலாற்றைப் பதிவு செய்தல், நிகழ்ச்சிகளுக்கு ஆதரவு மற்றும் இளைய தலைமுறைக்கான கற்றல் வாய்ப்புகள் முக்கியமானவை."]
+]},
+{title:"தமிழர்களின் திணைக் கோட்பாடு",desc:"நிலம், பொழுது, இயற்கை, வாழ்வியல் மற்றும் சங்க இலக்கியம்.",topics:[
+["திணைக் கோட்பாடு","சங்க அக இலக்கியத்தில் மனித உணர்வுகளையும் இயற்கைச் சூழலையும் இணைத்துப் புரிந்துகொள்ள திணைக் கோட்பாடு பயன்படுகிறது."],
+["குறிஞ்சி","மலை மற்றும் மலைச்சார்ந்த நிலம். அக இலக்கியத்தில் கூடுதல் இதன் உரிப்பொருளாகக் கூறப்படுகிறது."],
+["முல்லை","காடு மற்றும் மேய்ச்சல் நிலம். காத்திருத்தல் இதன் உரிப்பொருளாக விளக்கப்படுகிறது."],
+["மருதம்","வயல் மற்றும் சமவெளி நிலம். ஊடல் இதன் உரிப்பொருளாகக் கூறப்படுகிறது."],
+["நெய்தல்","கடல் மற்றும் கடற்கரைச் சூழல். இரங்கல் இதன் உரிப்பொருளாகும்."],
+["பாலை","வறண்ட அல்லது கடுமையான வெப்பச் சூழல். பிரிதல் இதன் உரிப்பொருளாகக் கூறப்படுகிறது."],
+["முதற்பொருள், கருப்பொருள், உரிப்பொருள்","முதற்பொருள் நிலம் மற்றும் பொழுதைக் குறிக்கும். கருப்பொருள் இயற்கை, மக்கள் மற்றும் தொழிலைக் குறிக்கும். உரிப்பொருள் மனித உணர்வு அல்லது நிகழ்வைக் குறிக்கும்."]
+]},
+{title:"இந்திய விடுதலைப் போராட்டத்திற்கும் இந்தியப் பண்பாட்டிற்கும் தமிழர்களின் பங்களிப்பு",desc:"விடுதலை இயக்கம், தமிழ்த் தலைவர்கள் மற்றும் பண்பாட்டுப் பங்களிப்புகள்.",topics:[
+["விடுதலை இயக்கத்தின் பின்னணி","இந்திய விடுதலை இயக்கம் பல்வேறு பிராந்தியங்கள், சமூகங்கள் மற்றும் சிந்தனைகளின் பங்களிப்பால் வளர்ந்தது."],
+["ஆரம்பகால எதிர்ப்புகள்","காலனித்துவ ஆட்சிக்கு எதிரான பல்வேறு உள்ளூர் எதிர்ப்புகள் தென்னிந்திய வரலாற்றில் இடம்பெற்றுள்ளன. அவற்றை ஆதாரங்களுடன் அணுக வேண்டும்."],
+["முக்கிய ஆளுமைகள்","வ.உ.சிதம்பரனார், சுப்பிரமணிய பாரதி, சுப்பிரமணிய சிவா, திருப்பூர் குமரன், சத்தியமூர்த்தி மற்றும் காமராசர் உள்ளிட்டோர் வெவ்வேறு வழிகளில் பங்களித்தனர்."],
+["பத்திரிகை மற்றும் இலக்கியம்","கவிதைகள், கட்டுரைகள், உரைகள் மற்றும் பத்திரிகைகள் தேசிய உணர்வையும் அரசியல் விழிப்புணர்வையும் வளர்க்க உதவின."],
+["இந்தியப் பண்பாட்டிற்கான பங்களிப்பு","தமிழ் மொழி, இலக்கியம், இசை, நடனம், சிற்பம், கட்டிடக்கலை மற்றும் சமூகச் சிந்தனைகள் இந்தியப் பண்பாட்டின் பன்முகத் தன்மைக்கு பங்களிக்கின்றன."],
+["தேசிய ஒருமைப்பாடு","இந்தியப் பண்பாடு பல மொழிகள், மதங்கள், கலைகள் மற்றும் பிராந்திய மரபுகளின் பரிமாற்றத்தால் செழிக்கிறது."]
+]}
+];
 
-        <a class="chamber-card" href="pages/panpaadu.html">
-          <span class="card-number">06</span>
-          <span class="card-icon">❋</span>
-          <h3>தமிழர் பண்பாடு</h3>
-          <p>கலை, கட்டிடக்கலை, விழாக்கள், மரபுகள் மற்றும் வாழ்வியல்.</p>
-          <span class="card-link">அறிந்து கொள் ↗</span>
-        </a>
-      </div>
-    </section>
+const questions=[
+[0,"தமிழ் எந்த மொழிக்குடும்பத்தைச் சேர்ந்தது?",["இந்தோ-ஐரோப்பிய","திராவிட","சீன-திபெத்திய","செமிட்டிக்"],1],
+[0,"சங்க இலக்கியத்தின் முக்கியத் தொகுப்புகள் எவை?",["எட்டுத்தொகை, பத்துப்பாட்டு","ஐம்பெருங்காப்பியம்","தேவாரம், திருவாசகம்","நாலடியார் மட்டும்"],0],
+[0,"திருக்குறள் எந்த வகையுடன் தொடர்புடையது?",["பக்தி","அற இலக்கியம்","நாட்டுப்புறம்","நாடகம்"],1],
+[1,"பாறை ஓவியங்கள் எதைப் புரிந்துகொள்ள உதவுகின்றன?",["தொன்மையான மனித வாழ்க்கை","நவீன தொழில்நுட்பம்","கணினி வரலாறு","விண்வெளி"],0],
+[1,"கல்வெட்டுகள் எங்கு பொறிக்கப்படுகின்றன?",["கல் போன்ற பரப்புகள்","கண்ணாடி மட்டும்","துணி மட்டும்","நீர்"],0],
+[2,"நாட்டுப்புறக் கலைகள் எதனுடன் தொடர்புடையவை?",["மக்களின் வாழ்வியல்","விண்வெளி","மின்னணு வணிகம்","இயந்திரவியல்"],0],
+[2,"சிலம்பம் எந்த மரபுடன் தொடர்புடையது?",["வீரக்கலை","இலக்கணம்","ஓவியம்","கட்டிடக்கலை"],0],
+[3,"குறிஞ்சித் திணையின் நிலம் எது?",["கடற்கரை","மலை","வயல்","வறண்ட நிலம்"],1],
+[3,"நெய்தல் திணை எதைக் குறிக்கிறது?",["காடு","கடல் மற்றும் கடற்கரை","மலை","வயல்"],1],
+[3,"முதற்பொருள் எவற்றைக் குறிக்கிறது?",["நிலம் மற்றும் பொழுது","ஆசிரியர் மட்டும்","இசை","அரசர்"],0],
+[4,"வ.உ.சிதம்பரனார் எந்த இயக்கத்துடன் தொடர்புடையவர்?",["விடுதலை இயக்கம்","சங்க காலம்","சிற்பக்கலை","ஓவியம்"],0],
+[4,"பத்திரிகைகள் விடுதலை இயக்கத்தில் எவ்வாறு உதவின?",["விழிப்புணர்வை வளர்த்தன","வரலாற்றை மறைத்தன","மொழியை அழித்தன","விவசாயத்தை நிறுத்தின"],0]
+];
 
-    <section class="quote-section section" id="wisdom">
-      <span class="eyebrow">காலத்தை வென்ற சிந்தனை</span>
-      <div class="quote-mark">“</div>
-      <blockquote id="dailyQuote">
-        அகர முதல எழுத்தெல்லாம் ஆதி<br>
-        பகவன் முதற்றே உலகு.
-      </blockquote>
-      <p id="quoteMeaning">எழுத்துகளுக்கு அகரம் முதன்மையானது; உலகிற்கு இறைவன் முதன்மையானவன்.</p>
-      <span class="quote-author">— திருவள்ளுவர் · திருக்குறள் 1</span>
-      <button class="button button-outline quote-button" id="nextQuote">மற்றொரு குறளைப் படிக்க</button>
-    </section>
+const examBank=[
+[0,1,"தமிழ் எந்த மொழிக்குடும்பத்தைச் சேர்ந்தது?"],
+[0,1,"எட்டுத்தொகை என்பது எத்தகைய இலக்கியத் தொகுப்பு?"],
+[0,2,"அகம் மற்றும் புறம் ஆகியவற்றை வேறுபடுத்துக."],
+[0,2,"தமிழ் இலக்கிய மரபுகளின் இரண்டு வகைகளைக் குறிப்பிடுக."],
+[0,14,"தமிழ்மொழியின் சிறப்புகளையும் தமிழ் இலக்கிய மரபுகளின் வளர்ச்சியையும் விளக்குக."],
+[1,1,"பாறை ஓவியங்கள் எத்தகைய பதிவுகளாகும்?"],
+[1,2,"கல்வெட்டுகள் வரலாற்று ஆய்வுக்கு எவ்வாறு உதவுகின்றன?"],
+[1,2,"சிற்பக்கலையில் பயன்படுத்தப்படும் இரண்டு ஊடகங்களைக் குறிப்பிடுக."],
+[1,14,"பாறை ஓவியங்கள், ஓவியக்கலை, சிற்பக்கலை மற்றும் கட்டிடக்கலையை விளக்குக."],
+[2,1,"சிலம்பம் எந்தக் கலை மரபுடன் தொடர்புடையது?"],
+[2,2,"நாட்டுப்புறக் கலைகளின் இரண்டு பண்புகளைக் குறிப்பிடுக."],
+[2,14,"நாட்டுப்புறக் கலைகள் மற்றும் வீரக்கலை மரபுகளை எடுத்துக்காட்டுகளுடன் விளக்குக."],
+[3,1,"குறிஞ்சித் திணை குறிக்கும் நிலம் எது?"],
+[3,2,"முதற்பொருள் மற்றும் கருப்பொருளை விளக்குக."],
+[3,14,"ஐந்திணைக் கோட்பாட்டை விரிவாக விளக்குக."],
+[4,1,"விடுதலை இயக்கத்துடன் தொடர்புடைய ஒரு தமிழ்த் தலைவரைக் குறிப்பிடுக."],
+[4,2,"விடுதலை இயக்கத்தில் பத்திரிகைகளின் பங்கைச் சுருக்குக."],
+[4,14,"இந்திய விடுதலைப் போராட்டத்திற்கும் பண்பாட்டிற்கும் தமிழர்களின் பங்களிப்பை விளக்குக."]
+];
 
-    <section class="about section" id="about">
-      <div class="about-panel">
-        <span class="eyebrow">எங்கள் நோக்கம்</span>
-        <h2>மரபை அறிந்து,<br><em>அறிவால் உயர்வோம்.</em></h2>
-        <p>
-          குருகுலம் என்பது தமிழ் மொழி மற்றும் இலக்கிய மரபுகளை
-          எளிமையாகவும் ஆழமாகவும் கற்றறிய உருவாக்கப்படும்
-          கல்வி முயற்சியாகும்.
-        </p>
-        <div class="about-details">
-          <div><small>நிறுவனம்</small><strong>நேரு தொழில்நுட்பக் கல்லூரி</strong></div>
-          <div><small>பாடப்பிரிவு</small><strong>U23HS102 – தமிழ்</strong></div>
-          <div><small>வழிகாட்டி</small><strong>முனைவர் பிரபாகரன்</strong></div>
-          <div><small>திட்ட அடையாளம்</small><strong>CYBER DEMONS</strong></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-brand">குருகுலம்</div>
-    <p>தமிழின் பெருமை தலைமுறைகள் கடந்து தொடரட்டும்.</p>
-    <small>CYBER DEMONS · நேரு தொழில்நுட்பக் கல்லூரி</small>
-  </footer>
-
-  <script src="js/main.js"></script>
+let unitIndex=0,qIndex=0,score=0,answered=false,quizSet=[...questions];
+function page(id){
+document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+if(id==='learn')renderLesson(unitIndex);
+}
+function buildUnits(){
+document.getElementById('homeUnits').innerHTML=units.map((u,i)=>`
+<div class="card"><div class="unitno">0${i+1}</div><div class="tag">LEARNING CHAMBER</div><h3>${u.title}</h3><p>${u.desc}</p><button class="btn alt" onclick="unitIndex=${i};page('learn')">பாடத்தைப் படிக்க →</button></div>`).join('');
+document.getElementById('unitNav').innerHTML=units.map((u,i)=>`<button onclick="renderLesson(${i})">அலகு 0${i+1} · ${u.title}</button>`).join('');
+}
+function renderLesson(i){
+unitIndex=i;
+document.getElementById('unitNav').querySelectorAll('button').forEach((b,n)=>b.style.color=n===i?'var(--gold)':'var(--cream)');
+let u=units[i];
+document.getElementById('lesson').innerHTML=`<div class="tag">UNIT 0${i+1}</div><h2>${u.title}</h2><p>${u.desc}</p>${u.topics.map((t,n)=>`<h3>${n+1}. ${t[0]}</h3><p>${t[1]}</p>`).join('')}<div class="card"><b>சுயமதிப்பீடு</b><p>இந்த அலகின் முக்கியக் கருத்துகளைத் தொகுத்து, குறைந்தது இரண்டு குறுவிடை வினாக்களுக்கு விடை எழுதிப் பயிற்சி செய்யுங்கள்.</p><button class="btn" onclick="markComplete(${i})">அலகை நிறைவு செய் ✓</button></div>`;
+}
+function markComplete(i){
+let done=JSON.parse(localStorage.getItem('gDone')||'[]');
+if(!done.includes(i))done.push(i);
+localStorage.setItem('gDone',JSON.stringify(done));updateProgress();
+}
+function updateProgress(){
+let d=JSON.parse(localStorage.getItem('gDone')||'[]');
+document.getElementById('progressText').textContent=d.length+' / 5 அலகுகள் நிறைவு.';
+document.getElementById('studyProgress').style.width=(d.length*20)+'%';
+}
+function resetProgress(){localStorage.removeItem('gDone');updateProgress()}
+const library=[
+["செம்மொழி","தமிழின் தொன்மை, இலக்கியத் தொடர்ச்சி மற்றும் மொழியியல் தனித்தன்மை.","அலகு 1"],
+["எட்டுத்தொகை","சங்க இலக்கியத்தின் முக்கியத் தொகுப்புகளில் ஒன்று.","அலகு 1"],
+["பத்துப்பாட்டு","சங்ககால வாழ்க்கை, நிலவியல் மற்றும் சமூகத்தைப் பதிவு செய்யும் பாடல் தொகுப்பு.","அலகு 1"],
+["கல்வெட்டுகள்","கல் உள்ளிட்ட பரப்புகளில் பொறிக்கப்பட்ட வரலாற்றுப் பதிவுகள்.","அலகு 2"],
+["சிற்பக்கலை","கல், மரம், சுதை மற்றும் உலோகங்களில் உருவாக்கப்படும் கலை.","அலகு 2"],
+["நாட்டுப்புறவியல்","மக்களின் வாய்மொழி, நிகழ்த்துக் கலை மற்றும் வாழ்வியல் மரபுகளின் ஆய்வு.","அலகு 3"],
+["சிலம்பம்","தமிழர் வீரக்கலை மரபுடன் தொடர்புடைய பாரம்பரிய உடற்கலை.","அலகு 3"],
+["ஐந்திணை","குறிஞ்சி, முல்லை, மருதம், நெய்தல், பாலை ஆகிய ஐந்து திணைகள்.","அலகு 4"],
+["அகம் மற்றும் புறம்","தனிப்பட்ட உணர்வுகள் மற்றும் சமூகச் செயல்களை மையமாகக் கொண்ட இலக்கியப் பொருள் நிலைகள்.","அலகு 4"],
+["விடுதலை இயக்கம்","தமிழகத்தின் தேசிய விழிப்புணர்வு மற்றும் விடுதலைப் பங்களிப்புகள்.","அலகு 5"]
+];
+function renderLibrary(){
+let q=document.getElementById('search').value.toLowerCase();
+document.getElementById('libraryGrid').innerHTML=library.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>`<div class="card"><div class="tag">${x[2]}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+}
+function renderQuiz(){
+let q=quizSet[qIndex];answered=false;
+document.getElementById('quizCounter').textContent=`QUESTION ${qIndex+1} / ${quizSet.length} · SCORE ${score}`;
+document.getElementById('quizProgress').style.width=(qIndex/quizSet.length*100)+'%';
+document.getElementById('question').textContent=q[1];
+document.getElementById('feedback').innerHTML='';
+document.getElementById('next').style.display='none';
+document.getElementById('options').innerHTML=q[2].map((o,i)=>`<button class="option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+}
+function answer(i){
+if(answered)return;answered=true;
+let q=quizSet[qIndex],buttons=document.querySelectorAll('#options button');
+buttons[q[3]].classList.add('correct');
+if(i===q[3])score++;else buttons[i].classList.add('wrong');
+document.getElementById('feedback').innerHTML=`<div class="feedback">${i===q[3]?'சரியான விடை!':'மீண்டும் முயற்சி செய்யுங்கள்.'}</div>`;
+document.getElementById('quizCounter').textContent=`QUESTION ${qIndex+1} / ${quizSet.length} · SCORE ${score}`;
+document.getElementById('next').style.display='inline-block';
+}
+function nextQuestion(){
+qIndex++;
+if(qIndex>=quizSet.length){
+document.getElementById('question').textContent='பயிற்சி நிறைவு!';
+document.getElementById('options').innerHTML=`<h3>மதிப்பெண்: ${score} / ${quizSet.length}</h3>`;
+document.getElementById('feedback').textContent='தவறான விடைகளை மீண்டும் படியுங்கள்.';
+document.getElementById('next').style.display='none';
+document.getElementById('quizProgress').style.width='100%';return;
+}
+renderQuiz();
+}
+function restartQuiz(){qIndex=0;score=0;quizSet=[...questions].sort(()=>Math.random()-.5);renderQuiz()}
+function paper(m){
+let u=document.getElementById('examUnit').value;
+let count=Number(document.getElementById('examCount').value);
+let list=examBank.filter(x=>x[1]===m&&(u==='all'||x[0]===Number(u)));
+list.sort(()=>Math.random()-.5);list=list.slice(0,count);
+let title=m===1?'ஒரு மதிப்பெண்':m===2?'இரண்டு மதிப்பெண்':'பதினான்கு மதிப்பெண்';
+document.getElementById('paperOutput').innerHTML=`<div class="paper"><h2>NEHRU INSTITUTE OF TECHNOLOGY</h2><h3>U23HS102 – HERITAGE OF TAMILS</h3><h3>${title} வினாத்தாள்</h3><p style="text-align:center">பயிற்சி வினாத்தாள் · மொத்த மதிப்பெண்கள்: ${list.length*m}</p><hr>${list.map((x,i)=>`<p><b>${i+1}.</b> ${x[2]} <b style="float:right">[${m}]</b></p>`).join('')}<hr><p style="text-align:center">GURUKULAM × CYBER DEMONS</p></div><button class="btn no-print" onclick="window.print()">அச்சிடு / PDF</button>`;
+document.getElementById('paperOutput').scrollIntoView({behavior:'smooth'});
+}
+buildUnits();renderLibrary();renderQuiz();updateProgress();
+</script>
 </body>
 </html>
